@@ -1,0 +1,29 @@
+﻿@model List<Locacao>
+
+<h2>Lista de Locações</h2>
+
+<a asp-action="NovaLocacao">Nova Locação</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Veículo</th>
+        <th>Agência</th>
+        <th>Ações</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.ClienteId</td>
+            <td>@item.VeiculoId</td>
+            <td>@item.AgenciaId</td>
+            <td>
+                <a asp-action="EditarLocacao" asp-route-id="@item.Id">Editar</a>
+                <a asp-action="DeletarLocacao" asp-route-id="@item.Id">Deletar</a>
+            </td>
+        </tr>
+    }
+</table>

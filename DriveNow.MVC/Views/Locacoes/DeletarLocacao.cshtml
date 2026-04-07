@@ -1,0 +1,17 @@
+﻿@model Locacao
+
+<h2>Confirmar Exclusão</h2>
+
+<p>Tem certeza que deseja deletar essa locação?</p>
+
+<p>ID: @Model.Id</p>
+<p>Cliente: @Model.ClienteId</p>
+<p>Veículo: @Model.VeiculoId</p>
+<p>Agência: @Model.AgenciaId</p>
+
+<form asp-action="DeletarLocacaoConfirmado" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Deletar</button>
+</form>
+
+<a asp-action="Index">Cancelar</a>

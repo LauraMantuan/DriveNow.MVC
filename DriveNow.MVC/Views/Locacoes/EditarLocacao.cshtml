@@ -1,0 +1,43 @@
+﻿@model Locacao
+
+<h2>Editar Locação</h2>
+
+<form asp-action="EditarLocacao" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <label>Cliente:</label>
+    <select asp-for="ClienteId">
+        @foreach (var c in ViewBag.Clientes)
+        {
+            <option value="@c.Id">@c.Nome</option>
+        }
+    </select>
+    <br />
+
+    <label>Veículo:</label>
+    <select asp-for="VeiculoId">
+        @foreach (var v in ViewBag.Veiculos)
+        {
+            <option value="@v.Id">@v.Modelo</option>
+        }
+    </select>
+    <br />
+
+    <label>Agência:</label>
+    <select asp-for="AgenciaId">
+        @foreach (var a in ViewBag.Agencias)
+        {
+            <option value="@a.Id">@a.Nome</option>
+        }
+    </select>
+    <br />
+
+    <button type="submit">Salvar</button>
+
+</form>
+
+@if (ViewBag.Erro != null)
+{
+    <p>@ViewBag.Erro</p>
+}
